@@ -9,6 +9,10 @@ Regular Kali users, please try the 2.0 BETA as we approach a release. [https://g
 Get Support Quicky via Discord:
 https://discord.gg/KxttAMc9tw
 
+## New firmware preview: 2.23.0-beta.2
+
+[Download the beta test pack](https://github.com/joemisra/kali/releases/tag/v2.23.0-beta.2) and follow the [step-by-step bootloader and firmware guide](2.23-beta/START-HERE.md). The optional preset editor is experimental and not ready for prime time. This preview has partial hardware qualification; [read the test status and known limits](2.23-beta/KNOWN-ISSUES.md) before updating.
+
 ## Updating Firmware
 
 [New Daisy Flash Site](https://flash.daisy.audio)
