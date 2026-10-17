@@ -1,12 +1,14 @@
-# KALI 2.23.0-beta.2 — start here
+# KALI 2.23.0-beta.3 — start here
 
 This is an early public beta for people who want to help test. The firmware includes new DSP modes and preset macros. The optional preset editor adds USB editing, bank files and a live mirror of the OLED. **The preset editor is experimental and is not ready for prime time.** You can update and use the firmware without installing it.
 
 Basic reads, a few LFO/DSP previews, one preset save/power-cycle/recall, and a stable screen connection have been confirmed on one module. Full bank restore, all parameters/macros, migration from 2.x, installation on other modules, rollback and extended audio tests remain unqualified. Keep your original firmware and record important settings before starting. The beta editor cannot back up the older public firmware.
 
+This beta adds rotary controls, macro range arcs, live/offline LFO scopes and an experimental 2 kHz firmware update rate. Initial development-build CPU measurements peaked at about 83%; heavy presets and long-running stability need testing. Read [KNOWN-ISSUES.md](KNOWN-ISSUES.md) before updating. The release binary is a version-updated rebuild, not the exact hardware-tested development artifact.
+
 ## 1. Download and get ready
 
-1. Download **KALI-2.23.0-beta.2-Test-Pack.zip** from the [GitHub prerelease](https://github.com/joemisra/kali/releases/tag/v2.23.0-beta.2). Extract the ZIP completely. Open **START-HERE.html** for this guide in your browser.
+1. Download **KALI-2.23.0-beta.3-Test-Pack.zip** from the [GitHub prerelease](https://github.com/joemisra/kali/releases/tag/v2.23.0-beta.3). Extract the ZIP completely. Open **START-HERE.html** for this guide in your browser.
 2. Have a USB **data** cable that fits firmly. A poor cable caused intermittent connections during our initial testing. Connect directly to your computer for the first attempt.
 3. Locate the small **BOOT** and **RESET** buttons on the Daisy board. These instructions refer to the Daisy buttons, not KALI's front-panel controls. Keep the module powered normally while programming. Keep USB and power connected during writes.
 4. Close the preset editor, DAW, Max, MIDI utilities and other programming tabs. Use one programming application at a time.
@@ -39,7 +41,7 @@ This step uses a different button sequence. **Do not hold BOOT while pressing RE
 
 1. **Press and release RESET alone** on the Daisy.
 2. Watch for its LED to slowly brighten and dim (the breathing pattern). During that roughly two-second window, **tap BOOT alone**. The breathing should continue while the bootloader waits for programming. If you miss the window, repeat RESET, then tap BOOT.
-3. In the Daisy Programmer, select **File Upload**. Choose **firmware/Kali-2.23.0-beta.2.bin** from the extracted pack. Do not choose the bootloader or rollback file.
+3. In the Daisy Programmer, select **File Upload**. Choose **firmware/Kali-2.23.0-beta.3.bin** from the extracted pack. Do not choose the bootloader or rollback file.
 4. Click **Flash**. In the device chooser select **Daisy Bootloader**, then connect. If you see only **DFU in FS Mode**, cancel: you are in the factory mode from section 3. Repeat RESET alone, then BOOT alone, and try again.
 5. Wait for success, then **press and release RESET alone**. KALI should start. Do not hold BOOT during normal startup.
 6. Check audio at a moderate level, then power-cycle normally and confirm KALI starts again. Record any changed settings or missing presets rather than assuming they were migrated correctly.
@@ -48,7 +50,7 @@ For future beta firmware updates, repeat this section. Dragging a file onto a US
 
 ## 5. Optional: try the experimental editor
 
-1. On an Apple Silicon Mac, download **KALI-Preset-Editor-2.23.0-beta.2-macOS-arm64.dmg** from the same release, open it and copy the app into Applications. For a trusted download blocked as an unidentified developer, use macOS System Settings → Privacy & Security → Open Anyway if offered. If macOS instead reports malware, stop and report the message. The updater app is optional; browser updating does not require either app.
+1. On an Apple Silicon Mac, download **KALI-Preset-Editor-2.23.0-beta.3-macOS-arm64.dmg** from the same release, open it and copy the app into Applications. For a trusted download blocked as an unidentified developer, use macOS System Settings → Privacy & Security → Open Anyway if offered. If macOS instead reports malware, stop and report the message. The updater app is optional; browser updating does not require either app.
 2. Close the web programmer tab and open **KALI Preset Editor**. Connect USB and select KALI's input and output, normally **Daisy Seed Built In**. Some systems use another Daisy Seed MIDI label; choose the matching input/output pair.
 3. Click **Connect**, then **Read Current Sound**. The virtual OLED should update while **Mirror Screen** is enabled. Physical changes appear on the mirror; read the current sound again to refresh the editable values.
 4. Click **Read Bank**, select **Bank** file format and **Save As** to back up the beta's current slots and globals. Keep that file separate from the generated test bank.
@@ -70,6 +72,6 @@ For future beta firmware updates, repeat this section. Dragging a file onto a US
 
 Start with normal startup/audio, one RAM preview, one explicitly saved slot and power-cycle recall. Then try bank files, macros, the virtual display and your normal MIDI/clock setup. See **KNOWN-ISSUES.md** for the limits of this release.
 
-Report problems at [joemisra/kali Issues](https://github.com/joemisra/kali/issues) with **2.23.0-beta.2**, your module/board revision if known, computer OS, USB/MIDI port names, the exact steps, expected and actual result, and whether Live Preview/Mirror Screen were enabled. Attach the error log and a relevant bank file if you are comfortable sharing it. Include the firmware checksum from `CHECKSUMS.sha256` if asked.
+Report problems at [joemisra/kali Issues](https://github.com/joemisra/kali/issues) with **2.23.0-beta.3**, your module/board revision if known, computer OS, USB/MIDI port names, the exact steps, expected and actual result, and whether Live Preview/Mirror Screen were enabled. Attach the error log and a relevant bank file if you are comfortable sharing it. Include the firmware checksum from `CHECKSUMS.sha256` if asked.
 
 The procedures above were checked against the [current Electrosmith programmer](https://flash.daisy.audio/) and [official bootloader documentation](https://github.com/daisyaudio/DaisyBootloader). Both distinguish factory ROM programming from Daisy bootloader programming.

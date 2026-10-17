@@ -1,6 +1,6 @@
 # KALI beta test presets
 
-24 generated starting points for the connected beta.2 firmware. These have passed file and SysEx validation; they still need listening and hardware testing. Each name starts with its intended bank slot. Slots 8, 16, 26, 27, 28, 29, 30, 31 are intentionally empty.
+24 generated starting points for the beta.3 firmware. These have passed file and SysEx validation; they still need listening and hardware testing. Each name starts with its intended bank slot. Slots 8, 16, 26, 27, 28, 29, 30, 31 are intentionally empty.
 
 ## First session
 
@@ -53,3 +53,8 @@
 
 Reverse and SpectralBlur are omitted: Reverse currently maps to the basic DSP engine, and SpectralBlur is disabled in this firmware build. The manifest records exact P1–P4 values and macro entries. A successful save/load test checks data persistence; auditioning the sounds and checking every parameter remain separate tasks.
 
+Regenerate with:
+
+```sh
+node scripts/generate-beta-test-bank.cjs /absolute/output/directory
+```
