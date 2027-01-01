@@ -1,46 +1,21 @@
-# KALI 2.23.0-beta.3 — test status and limits
+# What to watch for · 2.23.0-beta.6
 
-This is an experimental public prerelease. **The preset editor is experimental and not ready for prime time.** Back up your bank and test one slot before a whole-bank write. Stable v2.22 and the earlier beta.2 remain available.
+This is a listening and compatibility beta. Keep a backup and test one spare slot before writing a bank.
 
-## New in beta.3
+## CV and clocks
 
-- Compact rotary parameter controls with numeric entry; binary toggles and position markers for small discrete ranges.
-- Macro assignment by selecting a source and clicking a parameter, with colored range arcs and reversible ranges. Existing three single-target macro entries are retained.
-- Debug-only controls hidden by default, and numerator/denominator displayed as a fraction with timing explanations.
-- Six selectable LFO scopes in hardware order, live output telemetry, selectable windows and fading trails. Aggregated windows show output ranges, not invented midpoint waveforms.
-- Shared native C++ KALI oscillator engine for offline previews. Packaged editor includes the engine; no compiler is needed for the downloaded app.
-- Phase Offset is now connected to the oscillator.
-- Experimental 2 kHz LFO/CV-command cadence and gate-input polling, increased from 500 Hz; CPU callback-load and DAC diagnostics appear in the editor.
-- Guard against overwriting the expansion DAC's DMA buffer while a transfer is active. Bank-save errors now identify the slot and preset.
+- Polarity and attenuation now affect the excursion around zero before offset and clipping. Check levels before reconnecting pitch, gain or other sensitive destinations. The scope shows commands sent towards the DAC. A moving trace cannot confirm a moving jack voltage.
+- **Four outputs have occasionally frozen together** on earlier builds (1L, 2L, 3L and 1R). The cause remains unconfirmed. If it happens, record the SPI2 frame, error, timeout, restart and age readings and check 2R/3R. Isolate the patch before trying **Restart external CV** once. This restarts the transfer and can jump the outputs. Tell us whether it helped.
+- The six LFOs use the left base clock. Test long divisions, short gates, one-shot envelopes and retriggers in your own patch. AM behavior is incomplete. Offline scopes cannot reproduce external gates, physical knob motion or every random sequence.
 
-## Hardware evidence and artifact identity
+## Sound and storage
 
-The preceding `2.23.0-beta.2-lfo-2k-dev` development binary was installed on one module through MIDI-assisted USB DFU. It reported 24-sample audio blocks at 48 kHz and advancing 500-microsecond scope updates. Thirty one-second readings showed 68.76–68.89% smoothed average callback load, a since-boot peak of 82.94%, zero measured over-budget callbacks and zero skipped/failed expansion DAC writes. These are callback occupancy measurements in one running configuration, not total CPU utilization or an all-preset stress test.
+- Mode 14 is Fluid. Older editors could show the wrong name. Use the matching editor. Earlier modulation presets can sound different at identical stored values. Time knobs can still change clocks. Reverse uses the basic engine. Spectral Blur and the reverb return are disabled.
+- The supplied presets are generated starting points. Their transfer format was checked on a computer. They still need listening tests. Opening files or reading from hardware can replace editor work. Save a copy first. Live Preview can change the running sound immediately.
+- Migration from v2.22, complete bank restoration, rollback, extended stress, and other hardware revisions need more testing. [Rollback](ROLLBACK.md) replaces firmware and cannot recover lost presets.
 
-The beta.3 release firmware is a clean rebuild with the same 24-sample setting and updated release/version metadata. **The exact release binary has not been installed or hardware-qualified.** The tested development binary's SHA-256 is `7ac0c1afaaaffa7ddbea0bf1f5b9bf14ba7de2e51ddeaf0b1b26cd91b79a7afc`; the release binary's separate checksum is in VERSION.json and CHECKSUMS.sha256. No additional firmware processing changes were made during packaging.
+## Test coverage
 
-Earlier beta testing confirmed a working OLED mirror, a few LFO/DSP live previews, and one slot save/power-cycle/recall/readback. Those observations are not blanket qualification of the new build. Hardware and bootloader revisions remain incompletely recorded.
+The exact release image was sent to one KALI using MIDI-assisted USB DFU and the module reported beta.6. Focused ES-9 checks cover stereo audio. Earlier development builds provided the physical CV, gate and longer soak evidence. Those checks have not all been repeated on beta.6. Report glitches with the callback load and skipped-write counters if possible.
 
-## Highest-priority tester checks
-
-- Heavy DSP presets, high FM, simultaneous OLED/live preview/MIDI clock, and long-running audio. CPU headroom is limited: the observed peak was already about 83%. Report growing over-budget or skipped-DAC counters and audible glitches.
-- Physical CV and gate timing, narrow gate inputs, output skew, clock synchronization and waveform changes. Gate calculations in an audio loop do not imply hardware-timed GPIO edges.
-- First upgrade from public 2.x, settings migration and rollback; full bank backup/restore and all slot indices.
-- Every LFO/DSP parameter and macro route, persistence, preview without save, undo/redo, reconnect and dense MIDI traffic.
-- Browser programming on each host OS. Desktop packages are Apple Silicon macOS only, ad-hoc signed and not notarized.
-
-## Known limits
-
-- The higher update rate preserves the legacy 64:1 oscillator timebase scaling to avoid accelerating ordinary patches. Some fixed per-update noise smoothing, FM interactions and block interpolation can change. This is not a completed timing redesign.
-- All six firmware LFOs still use the left base clock. Several mode labels do not match DSP enum ordering. ADSR/one-shot/AM and some clock-event behaviors are unfinished. Large legacy denominator values do not behave like ordinary fractions.
-- Offline scopes offer 48 kHz and explicitly labeled legacy 500 Hz processing; neither is a complete emulator of this 2 kHz firmware. External inputs, physical knob motion and hardware random sequences are not reproduced. Some visible controls are not implemented by the oscillator core.
-- Live scopes show digital DAC command ranges, not measured voltages. Busy/error DAC writes can hold previous outputs; counters expose that condition. Binned scopes lose sample ordering within each bin.
-- Reverb return and spectral blur are disabled; Reverse currently maps to the basic DSP engine.
-- USB mass-storage drag-and-drop updating is unfinished. Use the documented updater or DFU procedure.
-- Editor protocol v2 cannot back up the older public firmware. Save Bank writes populated entries only; empty entries do not erase device slots. Globals save separately.
-- Physical knob positions and macros affect the running sound. Stored snapshots are soft-takeover references; compare saved slots for base-value persistence tests.
-- Descriptions and Easy Mode checkboxes are file metadata and are not preserved by binary/hardware reads.
-- The included 24 presets are structurally validated fixtures, not an auditioned factory sound bank.
-- SRAM is nearly full (about 97%); see VERSION.json for the exact release build figures.
-
-Please report issues at [joemisra/kali](https://github.com/joemisra/kali/issues), including build label, host OS, module revision if known, preset/bank, reproduction steps, Live Preview/Mirror Screen state, CPU/counter readings and expected versus actual behavior.
+The bundled apps target Apple Silicon macOS only and are unnotarized. The updater includes the firmware but needs dfu-util installed separately. The browser recovery route has not been tested with this pack. [Return to the guide](START-HERE.md).

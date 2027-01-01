@@ -4,14 +4,11 @@ Kali is a monster digital fx + oscillator module by dsp.coffee.
 
 ![kbaliwakeup-7](https://user-images.githubusercontent.com/326734/182261061-2471d0ba-7678-4e46-93a4-f95b2bcd2673.png)
 
-Regular Kali users, please try the 2.0 BETA as we approach a release. [https://github.com/joemisra/kali/releases]
+## New Year’s Eve preview · 2.23.0-beta.6
 
-Get Support Quicky via Discord:
-https://discord.gg/KxttAMc9tw
+[Download the tester ZIP](https://github.com/joemisra/kali/releases/tag/v2.23.0-beta.6) and read [Start here](2.23-beta/START-HERE.md) before updating. The ZIP includes the experimental Apple Silicon apps, firmware, [24 test presets](2.23-beta/TEST-PRESETS.md) and [rollback instructions](2.23-beta/ROLLBACK.md).
 
-## New firmware preview: 2.23.0-beta.3
-
-[Download the beta test pack](https://github.com/joemisra/kali/releases/tag/v2.23.0-beta.3) and follow the [step-by-step bootloader and firmware guide](2.23-beta/START-HERE.md). The optional preset editor is experimental and not ready for prime time. This preview has partial hardware qualification; [read the test status and known limits](2.23-beta/KNOWN-ISSUES.md) before updating.
+Check the [known issues](2.23-beta/KNOWN-ISSUES.md). Even a short [report from your patch](https://github.com/joemisra/kali/issues/new) helps.
 
 ## Updating Firmware
 
